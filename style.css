@@ -1,0 +1,272 @@
+/* ===========================
+   MARINZ DATABASE STYLE
+   PART 1
+=========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+:root{
+--bg:#050505;
+--panel:#121212;
+--panel2:#1a1a1a;
+--red:#c81919;
+--red2:#ff3030;
+--white:#f5f5f5;
+--gray:#bdbdbd;
+--line:#3b3b3b;
+}
+
+body{
+background:var(--bg);
+color:var(--white);
+overflow-x:hidden;
+min-height:100vh;
+}
+
+.background{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.88)),
+url("background.jpg") center center;
+background-size:cover;
+z-index:-2;
+}
+
+.background::before{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:40px 40px;
+}
+
+.background::after{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at center,
+transparent 0%,
+rgba(0,0,0,.15) 60%,
+rgba(0,0,0,.65) 100%);
+}
+
+.dashboard{
+width:min(1100px,94%);
+margin:35px auto;
+padding:30px;
+background:rgba(18,18,18,.88);
+border:1px solid rgba(255,0,0,.25);
+border-radius:14px;
+backdrop-filter:blur(8px);
+box-shadow:0 0 30px rgba(0,0,0,.7);
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+.dashboardLogo{
+width:90px;
+height:90px;
+object-fit:contain;
+margin-bottom:15px;
+filter:drop-shadow(0 0 12px rgba(255,0,0,.35));
+}
+
+.dashboard h1{
+font-size:46px;
+color:var(--red2);
+letter-spacing:4px;
+text-align:center;
+margin-bottom:8px;
+}
+
+.dashboard h2{
+font-size:22px;
+color:var(--gray);
+font-weight:400;
+letter-spacing:2px;
+text-align:center;
+margin-bottom:35px;
+}
+
+.menu{
+width:100%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:linear-gradient(180deg,
+rgba(30,30,30,.95),
+rgba(15,15,15,.95));
+border:1px solid rgba(255,0,0,.25);
+border-radius:12px;
+padding:25px;
+cursor:pointer;
+transition:.25s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--red2);
+box-shadow:0 0 20px rgba(255,0,0,.25);
+}
+
+.card h3{
+font-size:24px;
+color:#fff;
+margin-bottom:12px;
+}
+
+.card p{
+font-size:16px;
+color:var(--gray);
+letter-spacing:1px;
+}
+
+.button{
+margin-top:35px;
+width:220px;
+height:55px;
+border:none;
+border-radius:8px;
+background:linear-gradient(var(--red2),#8e1111);
+color:#fff;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+}
+.button:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px rgba(255,0,0,.35);
+}
+
+.equipmentList{
+width:100%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.equipmentCard{
+background:rgba(22,22,22,.95);
+border:1px solid rgba(255,0,0,.25);
+border-radius:12px;
+padding:22px;
+display:flex;
+flex-direction:column;
+align-items:center;
+transition:.25s;
+}
+
+.equipmentCard:hover{
+border-color:var(--red2);
+transform:translateY(-5px);
+box-shadow:0 0 18px rgba(255,0,0,.25);
+}
+
+.equipmentImage{
+width:120px;
+height:120px;
+object-fit:contain;
+background:#0d0d0d;
+border:1px solid #303030;
+border-radius:10px;
+padding:8px;
+margin-bottom:18px;
+}
+
+.equipmentCard h3{
+font-size:22px;
+color:#fff;
+margin-bottom:12px;
+text-align:center;
+}
+
+.equipmentCard p{
+width:100%;
+padding:12px;
+text-align:center;
+background:#111;
+border:1px solid rgba(255,0,0,.25);
+border-radius:8px;
+color:var(--gray);
+font-size:16px;
+letter-spacing:1px;
+}
+.systemBox{
+width:100%;
+max-width:700px;
+background:rgba(20,20,20,.95);
+border:1px solid rgba(255,0,0,.25);
+border-radius:12px;
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.systemBox h3{
+font-size:20px;
+color:#fff;
+}
+
+.systemBox p,
+#pendingUsers{
+background:#111;
+border:1px solid rgba(255,0,0,.25);
+border-radius:8px;
+padding:14px;
+color:var(--gray);
+font-size:17px;
+word-break:break-word;
+}
+
+@media(max-width:768px){
+
+.dashboard{
+padding:20px;
+}
+
+.dashboardLogo{
+width:70px;
+height:70px;
+}
+
+.dashboard h1{
+font-size:34px;
+}
+
+.dashboard h2{
+font-size:18px;
+}
+
+.menu,
+.equipmentList{
+grid-template-columns:1fr;
+}
+
+.card,
+.equipmentCard{
+padding:18px;
+}
+
+.button{
+width:100%;
+}
+
+}
